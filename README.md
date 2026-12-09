@@ -1,2 +1,2 @@
-# duy-dns
-Duy DNS - Official Website
+# ManhDuy-dns
+ManhDuy DNS - Official Website
