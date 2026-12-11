@@ -5,67 +5,123 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ManhDuy DNS</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #080d19;
-  color: white;
-  text-align: center;
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#080d19;
+color:white;
+text-align:center;
 }
-header {
-  padding: 30px 15px;
-  background: #111b30;
+header{
+padding:35px 15px;
+background:#111b30;
+border-bottom:1px solid #263956;
 }
-.logo {
-  font-size: 32px;
-  font-weight: bold;
-  color: #65a9ff;
+.logo{
+font-size:34px;
+font-weight:bold;
+color:#65a9ff;
 }
-main {
-  padding: 35px 20px;
+header p{color:#9aabc4}
+main{padding:35px 18px}
+h1{font-size:28px}
+.intro{color:#aab8cc}
+.card{
+background:#14213a;
+padding:25px;
+border-radius:18px;
+margin:25px auto;
+max-width:460px;
+border:1px solid #263b5c;
 }
-.card {
-  background: #14213a;
-  padding: 25px;
-  border-radius: 18px;
-  margin: 20px auto;
-  max-width: 420px;
+.status{
+color:#42df91;
+font-weight:bold;
 }
-button {
-  background: #3988ff;
-  color: white;
-  border: 0;
-  padding: 15px 25px;
-  border-radius: 10px;
-  font-size: 16px;
-  margin-top: 15px;
+.info{
+background:#0b1528;
+padding:15px;
+border-radius:10px;
+margin:15px 0;
+overflow-wrap:anywhere;
+color:#b9c8dc;
 }
-footer {
-  color: #8794aa;
-  padding: 30px;
+button{
+display:block;
+width:100%;
+background:#3988ff;
+color:white;
+border:0;
+padding:15px;
+border-radius:10px;
+font-size:16px;
+margin-top:13px;
+}
+.secondary{background:#263b5c}
+.label{color:#65a9ff;font-size:14px}
+footer{
+color:#8794aa;
+padding:30px;
+font-size:13px;
 }
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo">ManhDuy DNS</div>
-  <p>Official DNS Service</p>
+<div class="logo">ManhDuy DNS</div>
+<p>OFFICIAL DNS SERVICE</p>
 </header>
+
 <main>
-  <h1>Welcome to ManhDuy DNS</h1>
-  <p>Dịch vụ DNS mang thương hiệu riêng của bạn.</p>
-  <div class="card">
-    <h2>ManhDuy DNS</h2>
-    <p>DNS Provider: NextDNS</p>
-<p style="color:#42df91;">● Trạng thái: Đang hoạt động</p>
-    <a href="https://test.nextdns.io/" target="_blank">
-  <button>Kiểm tra dịch vụ</button>
-<br>
-<a href="https://my.nextdns.io/" target="_blank">
-  <button>Quản lý DNS</button>
+<h1>Welcome to ManhDuy DNS</h1>
+<p class="intro">Fast • Secure • Private</p>
+
+<div class="card">
+<p class="label">YOUR DNS SERVICE</p>
+<h2>ManhDuy DNS</h2>
+<p class="status">● DNS đã được cấu hình</p>
+
+<div class="info">
+<p>DNS Provider: NextDNS</p>
+<p>Configuration ID: 95186a</p>
+</div>
+
+<p class="label">DNS OVER HTTPS</p>
+<div class="info" id="dnsAddress">
+https://dns.nextdns.io/95186a
+</div>
+<button onclick="copyDNS()">📋 Sao chép địa chỉ DNS</button>
+
+<a href="https://apple.nextdns.io/" target="_blank">
+<button>📱 Cài đặt trên iPhone</button>
 </a>
-  </div>
+
+<a href="https://test.nextdns.io/" target="_blank">
+<button>🔍 Kiểm tra kết nối</button>
+</a>
+
+<a href="https://my.nextdns.io/" target="_blank">
+<button class="secondary">⚙️ Quản lý DNS</button>
+</a>
+
+</div>
 </main>
-<footer>© 2026 ManhDuy DNS</footer>
+
+<footer>
+© 2026 ManhDuy DNS<br>
+Powered by NextDNS
+</footer>
+
+<script>
+function copyDNS(){
+const address="https://dns.nextdns.io/95186a";
+navigator.clipboard.writeText(address)
+.then(()=>alert("Đã sao chép địa chỉ DNS!"))
+.catch(()=>alert("Không thể sao chép. Hãy sao chép thủ công."));
+}
+</script>
+
 </body>
 </html>
